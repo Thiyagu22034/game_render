@@ -161,8 +161,8 @@ Click the arena canvas once in the browser to give it keyboard focus.
 | Action | Keys / Mouse |
 |---|---|
 | Move | `↑ Up Arrow`, `↓ Down Arrow`, `← Left Arrow`, `→ Right Arrow` (or `W A S D`) |
-| Katana Slash + Fire Bolt | `F` or `J` |
-| Fire Bolt (Cyber Gun, aimed at cursor) | `Left Click`, `Right Click`, or `G` |
+| Katana Slash | `Right Click` (aimed at cursor), `F`, or `J` |
+| Fire Bolt (Cyber Gun) | `Left Click` (aimed at cursor; swings Katana at Lv.1) or `G` |
 | Switch Unlocked Cyber Gun | `Q` |
 | Flash Dash | `Space`, `Left Shift`, or `Right Shift` |
 | Pause / Resume | `P` (or toolbar **Pause** button in browser) |
@@ -174,8 +174,8 @@ Click the arena canvas once in the browser to give it keyboard focus.
 | Action | Player 1 (Cyan) | Player 2 (Sakura Pink) |
 |---|---|---|
 | Move | `W` (Up), `S` (Down), `A` (Left), `D` (Right) | `↑ Up Arrow`, `↓ Down Arrow`, `← Left Arrow`, `→ Right Arrow` |
-| Katana Slash | `F` (also fires gun in browser Canvas) | `Enter` or `M` |
-| Fire Bolt (Cyber Gun) | `Left Click`, `Right Click`, or `G` | `/` or `.` |
+| Katana Slash | `Right Click` (aimed at cursor) or `F` | `Enter` or `M` |
+| Fire Bolt (Cyber Gun) | `Left Click` (aimed at cursor; swings Katana at Lv.1) or `G` | `/` or `.` |
 | Switch Unlocked Cyber Gun | `Q` | `,` |
 | Flash Dash | `Space` or `Left Shift` | `Right Shift` |
 | Pause / Restart | `P` / `R` (shared) | `P` / `R` (shared) |
@@ -185,8 +185,8 @@ Click the arena canvas once in the browser to give it keyboard focus.
 | Action | Keys / Mouse |
 |---|---|
 | Move | `↑ Up Arrow`, `↓ Down Arrow`, `← Left Arrow`, `→ Right Arrow` (or `W A S D`) |
-| Katana Slash + Fire Bolt | `F`, `J`, or `Enter` |
-| Fire Bolt (Cyber Gun, aimed at cursor) | `Left Click`, `Right Click`, or `G` |
+| Katana Slash | `Right Click` (aimed at cursor), `F`, `J`, or `Enter` |
+| Fire Bolt (Cyber Gun) | `Left Click` (aimed at cursor; swings Katana at Lv.1) or `G` |
 | Switch Unlocked Cyber Gun | `Q` |
 | Flash Dash | `Space`, `Left Shift`, or `Right Shift` |
 | Pause / Resume Room | `P` (or toolbar **Pause** button) |

@@ -603,14 +603,14 @@ function makeController(root) {
     p1x = Math.max(-1, Math.min(1, p1x));
     p1y = Math.max(-1, Math.min(1, p1y));
     const p1Dash = keys.has("Space") || keys.has("ShiftLeft") || (!is2P && keys.has("ShiftRight"));
-    const p1Attack = keys.has("KeyF") || (!is2P && keys.has("KeyJ"));
-    const p1MouseFire = mouse.left || mouse.right;
-    const p1Shoot = keys.has("KeyG") || p1Attack || p1MouseFire;
+    const p1Attack = keys.has("KeyF") || (!is2P && keys.has("KeyJ")) || mouse.right;
+    const p1Shoot = keys.has("KeyG") || mouse.left;
+    const p1MouseAim = mouse.left || mouse.right;
     const p1Cycle = cycleQueues.p1;
     cycleQueues.p1 = false;
 
     let p1AimX = null, p1AimY = null;
-    if (p1MouseFire && local && local.players[0]) {
+    if (p1MouseAim && local && local.players[0]) {
       const p = local.players[0];
       p1AimX = mouse.x - p.x;
       p1AimY = mouse.y - p.y;
@@ -1335,14 +1335,14 @@ function makeController(root) {
     const mx = (keys.has("KeyD") || keys.has("ArrowRight") ? 1 : 0) - (keys.has("KeyA") || keys.has("ArrowLeft") ? 1 : 0);
     const my = (keys.has("KeyS") || keys.has("ArrowDown") ? 1 : 0) - (keys.has("KeyW") || keys.has("ArrowUp") ? 1 : 0);
     const dash = keys.has("Space") || keys.has("ShiftLeft") || keys.has("ShiftRight");
-    const attack = keys.has("KeyF") || keys.has("KeyJ") || keys.has("Enter");
-    const mouseFire = mouse.left || mouse.right;
-    const shoot = keys.has("KeyG") || attack || mouseFire;
+    const attack = keys.has("KeyF") || keys.has("KeyJ") || keys.has("Enter") || mouse.right;
+    const shoot = keys.has("KeyG") || mouse.left;
+    const mouseAim = mouse.left || mouse.right;
     const cycle_weapon = cycleQueues.p1;
     cycleQueues.p1 = false;
 
     let aim_x = null, aim_y = null;
-    if (mouseFire && onlineSnap && Array.isArray(onlineSnap.players)) {
+    if (mouseAim && onlineSnap && Array.isArray(onlineSnap.players)) {
       const me = onlineSnap.players.find((p) => p.player_id === config.playerId);
       if (me) {
         aim_x = mouse.x - me.x;
@@ -2134,6 +2134,7 @@ function makeController(root) {
   }
 
   function onMouseDown(e) {
+    if (e.button === 2 || e.button === 1) e.preventDefault();
     canvas.focus();
     updateMousePos(e);
     if (e.button === 0) mouse.left = true;
@@ -2145,14 +2146,26 @@ function makeController(root) {
     if (e.button === 2) mouse.right = false;
   }
 
+  function onAuxClick(e) {
+    if (e.button === 2) e.preventDefault();
+  }
+
+  function onWindowBlur() {
+    mouse.left = false;
+    mouse.right = false;
+    keys.clear();
+  }
+
   function onContextMenu(e) {
     e.preventDefault();
   }
 
   window.addEventListener("keydown", onKeyDown);
   window.addEventListener("keyup", onKeyUp);
+  window.addEventListener("blur", onWindowBlur);
   canvas.addEventListener("mousemove", updateMousePos);
   canvas.addEventListener("mousedown", onMouseDown);
+  canvas.addEventListener("auxclick", onAuxClick);
   window.addEventListener("mouseup", onMouseUp);
   canvas.addEventListener("contextmenu", onContextMenu);
 
@@ -2182,12 +2195,12 @@ function makeController(root) {
 
     if (config.mode === "solo") {
       setNetBadge("LOCAL 60FPS", "muted");
-      hintEl.textContent = "Click arena to focus • Move: ↑↓←→ Arrow Keys / WASD • Fire Bolt: Left / Right Click or G • Slash: F / J • Switch Gun: Q • Dash: Space / Shift • P: Pause • R: Restart";
+      hintEl.textContent = "Click arena to focus • Move: ↑↓←→ Arrow Keys / WASD • Katana Slash: Right Click / F / J • Fire Bolt: Left Click / G (Lv.1 slashes) • Switch Gun: Q • Dash: Space / Shift • P: Pause • R: Restart";
     } else if (config.mode === "local_coop" || config.mode === "local_pvp") {
       setNetBadge("2-PLAYER LOCAL 60FPS", "muted");
-      hintEl.textContent = "P1: WASD + F(Slash) + Left/Right Click or G(Fire Bolt) + Q(Switch) + Space/LShift(Dash)  |  P2: ↑↓←→ Arrows + Enter/M(Slash) + / or .(Fire Bolt) + ,(Switch) + RShift(Dash)";
+      hintEl.textContent = "P1: WASD + Right Click / F (Katana Slash) + Left Click / G (Fire Bolt, Lv.1 slashes) + Q (Switch) + Space / LShift (Dash)  |  P2: ↑↓←→ Arrows + Enter / M (Katana Slash) + / or . (Fire Bolt) + , (Switch) + RShift (Dash)";
     } else {
-      hintEl.textContent = `Room "${config.roomId}" • Move: ↑↓←→ Arrow Keys / WASD • Fire Bolt: Left / Right Click or G • Slash: F / J • Switch Gun: Q • Dash: Space / Shift • P: Pause • R: Reset`;
+      hintEl.textContent = `Room "${config.roomId}" • Move: ↑↓←→ Arrow Keys / WASD • Katana Slash: Right Click / F / J • Fire Bolt: Left Click / G (Lv.1 slashes) • Switch Gun: Q • Dash: Space / Shift • P: Pause • R: Reset`;
     }
   }
 
@@ -2252,8 +2265,10 @@ function makeController(root) {
     closeWs();
     window.removeEventListener("keydown", onKeyDown);
     window.removeEventListener("keyup", onKeyUp);
+    window.removeEventListener("blur", onWindowBlur);
     canvas.removeEventListener("mousemove", updateMousePos);
     canvas.removeEventListener("mousedown", onMouseDown);
+    canvas.removeEventListener("auxclick", onAuxClick);
     window.removeEventListener("mouseup", onMouseUp);
     canvas.removeEventListener("contextmenu", onContextMenu);
   }

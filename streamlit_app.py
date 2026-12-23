@@ -263,8 +263,8 @@ with side_col:
         if mode_category == "Solo":
             st.markdown(
                 "- **Move:** `↑ Up`, `↓ Down`, `← Left`, `→ Right` Arrow Keys (or `W A S D`)\n"
-                "- **Fire Bolt (Cyber Gun):** `Left Click`, `Right Click`, or `G`\n"
-                "- **Katana Slash:** `F` or `J`\n"
+                "- **Katana Slash:** `Right Click` (aimed at cursor), `F`, or `J`\n"
+                "- **Fire Bolt (Cyber Gun):** `Left Click` (aimed at cursor; swings Katana at Lv.1) or `G`\n"
                 "- **Switch Gun:** `Q`\n"
                 "- **Flash Dash:** `Space` or `Shift`\n"
                 "- **Pause / Restart:** `P` / `R`"
@@ -273,22 +273,24 @@ with side_col:
             st.markdown(
                 "**Player 1 (Cyan)**\n"
                 "- Move: `W` (Up), `S` (Down), `A` (Left), `D` (Right)\n"
-                "- Slash: `F` • Fire Bolt: `Left/Right Click` or `G`\n"
+                "- Katana Slash: `Right Click` (aimed at cursor) or `F`\n"
+                "- Fire Bolt (Cyber Gun): `Left Click` (aimed at cursor; swings Katana at Lv.1) or `G`\n"
                 "- Switch Gun: `Q`\n"
-                "- Dash: `Space` or `Left Shift`\n\n"
+                "- Flash Dash: `Space` or `Left Shift`\n\n"
                 "**Player 2 (Sakura Pink)**\n"
                 "- Move: `↑ Up Arrow`, `↓ Down Arrow`, `← Left Arrow`, `→ Right Arrow`\n"
-                "- Slash: `Enter` or `M` • Fire Bolt: `/` or `.`\n"
+                "- Katana Slash: `Enter` or `M` • Fire Bolt: `/` or `.`\n"
                 "- Switch Gun: `,`\n"
-                "- Dash: `Right Shift`"
+                "- Flash Dash: `Right Shift`"
             )
         else:
             st.markdown(
                 f"**Room:** `{room_code}`  \n"
                 f"**Your ID:** `{st.session_state.player_id}`\n\n"
                 "- **Move:** `↑ Up`, `↓ Down`, `← Left`, `→ Right` Arrow Keys (or `W A S D`)\n"
-                "- **Fire Bolt (Cyber Gun):** `Left Click`, `Right Click`, or `G`\n"
-                "- **Katana Slash:** `F` or `J` • **Switch Gun:** `Q`\n"
+                "- **Katana Slash:** `Right Click` (aimed at cursor), `F`, `J`, or `Enter`\n"
+                "- **Fire Bolt (Cyber Gun):** `Left Click` (aimed at cursor; swings Katana at Lv.1) or `G`\n"
+                "- **Switch Gun:** `Q`\n"
                 "- **Flash Dash:** `Space` or `Shift`\n"
                 "- **Share URL:** Open this same app URL in another browser or LAN device and enter the same Room code!"
             )

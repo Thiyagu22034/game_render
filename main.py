@@ -326,17 +326,17 @@ def read_pygame_inputs(
     p1x = max(-1.0, min(1.0, p1x))
     p1y = max(-1.0, min(1.0, p1y))
 
-    mouse_fire = bool(mouse_buttons[0] or mouse_buttons[2])
+    mouse_left = bool(mouse_buttons[0])
+    mouse_right = bool(mouse_buttons[2])
     p1_dash = bool(keys[pygame.K_SPACE] or keys[pygame.K_LSHIFT])
-    p1_attack = bool(keys[pygame.K_f])
-    p1_shoot = bool(keys[pygame.K_g] or mouse_fire)
+    p1_attack = bool(keys[pygame.K_f]) or mouse_right
+    p1_shoot = bool(keys[pygame.K_g]) or mouse_left
     aim_x: float | None = None
     aim_y: float | None = None
     if not is_2p:
         p1_dash = p1_dash or bool(keys[pygame.K_RSHIFT])
         p1_attack = p1_attack or bool(keys[pygame.K_j])
-        p1_shoot = p1_shoot or p1_attack
-    if mouse_fire and "p1" in engine.players:
+    if (mouse_left or mouse_right) and "p1" in engine.players:
         p1 = engine.players["p1"]
         aim_x = float(mouse_pos[0]) - p1.pos.x
         aim_y = float(mouse_pos[1]) - p1.pos.y
