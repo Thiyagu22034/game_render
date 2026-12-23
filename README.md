@@ -1,5 +1,7 @@
 # Neon Ronin — Cyber-Dojo Katana Arena
 
+**Created by Thiyagu**
+
 A fast-paced cyber-samurai arena action game built with Python, Streamlit (`st.App` + `st.components.v2`), Starlette WebSockets, HTML5 Canvas, Pygame, and optional Supabase persistence. Slice through waves of Oni drones and Oni Shogun bosses, deflect incoming energy bolts with your katana, unlock level-based Cyber Guns, collect Shield and Overdrive drops, and battle solo, 2-player local, or multi-user online.
 
 ---

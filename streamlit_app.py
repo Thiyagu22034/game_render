@@ -173,7 +173,9 @@ def render_live_lobby(active_room_code: str, active_mode: str) -> None:
 title_row = st.container(horizontal=True, vertical_alignment="center")
 with title_row:
     st.title(":material/swords: Neon Ronin")
-    st.caption("Cyber-Dojo Katana Arena — Solo, 2-Player Local & Multi-User Server Multiplayer")
+    st.caption(
+        f"Cyber-Dojo Katana Arena — Solo, 2-Player Local & Multi-User Server Multiplayer • Created by **{config.CREATOR_NAME}**"
+    )
 
 # --- Match Configuration ---
 with st.container(border=True):
@@ -251,6 +253,7 @@ with arena_col:
             player_id=st.session_state.player_id,
             player_name=player_name,
             reset_nonce=st.session_state.reset_nonce,
+            creator_name=config.CREATOR_NAME,
             key="neon_ronin_arena",
         )
         match_end_payload = getattr(arena_result, "match_end", None)
@@ -382,3 +385,6 @@ with tab_matches:
         st.dataframe(display_matches, width="stretch", hide_index=True)
     else:
         st.info("No recent matches recorded yet.")
+
+st.divider()
+st.caption(f":material/code: **Neon Ronin** — Created by **{config.CREATOR_NAME}**")

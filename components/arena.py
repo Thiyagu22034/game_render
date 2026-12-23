@@ -37,7 +37,10 @@ ARENA_HTML = """
   <div class="nr-canvas-wrap">
     <canvas id="nr-canvas" width="960" height="720" tabindex="0" aria-label="Neon Ronin Arena"></canvas>
   </div>
-  <div id="nr-controls-hint" class="nr-hint"></div>
+  <div class="nr-footer">
+    <div id="nr-controls-hint" class="nr-hint"></div>
+    <div id="nr-creator" class="nr-creator">Created by Thiyagu</div>
+  </div>
 </div>
 """
 
@@ -137,11 +140,24 @@ ARENA_CSS = """
 #nr-canvas:focus {
   box-shadow: inset 0 0 0 2px rgba(0, 240, 255, 0.65);
 }
+.nr-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: center;
+}
 .nr-hint {
   font-size: 12px;
   color: #9fb0de;
   text-align: center;
   line-height: 1.4;
+}
+.nr-creator {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(0, 240, 255, 0.78);
+  text-align: center;
 }
 """
 
@@ -263,6 +279,7 @@ function makeController(root) {
   const modeBadge = root.querySelector("#nr-mode-badge");
   const netBadge = root.querySelector("#nr-net-badge");
   const hintEl = root.querySelector("#nr-controls-hint");
+  const creatorEl = root.querySelector("#nr-creator");
   const btnCam = root.querySelector("#nr-btn-cam");
   const btnSound = root.querySelector("#nr-btn-sound");
   const btnPause = root.querySelector("#nr-btn-pause");
@@ -284,6 +301,7 @@ function makeController(root) {
     roomId: "dojo-1",
     playerId: "p1",
     playerName: "Ronin 1",
+    creatorName: "Thiyagu",
     resetNonce: 0,
   };
 
@@ -2034,6 +2052,9 @@ function makeController(root) {
       ctx.fillStyle = "#00f0ff";
       ctx.font = "600 15px Inter, sans-serif";
       ctx.fillText("Press R or click Restart to play again", CFG.WIDTH / 2, CFG.HEIGHT / 2 + 48);
+      ctx.fillStyle = "rgba(244, 247, 255, 0.72)";
+      ctx.font = "600 13px Inter, sans-serif";
+      ctx.fillText(`Created by ${config.creatorName || "Thiyagu"}`, CFG.WIDTH / 2, CFG.HEIGHT / 2 + 80);
     }
 
     ctx.restore();
@@ -2224,6 +2245,7 @@ function makeController(root) {
     const nextRoom = nextData.room_id || "dojo-1";
     const nextPlayerId = nextData.player_id || "p1";
     const nextPlayerName = nextData.player_name || "Ronin 1";
+    const nextCreatorName = nextData.creator_name || "Thiyagu";
     const nextReset = nextData.reset_nonce || 0;
 
     const changedMode = nextMode !== config.mode;
@@ -2235,8 +2257,12 @@ function makeController(root) {
       roomId: nextRoom,
       playerId: nextPlayerId,
       playerName: nextPlayerName,
+      creatorName: nextCreatorName,
       resetNonce: nextReset,
     };
+    if (creatorEl) {
+      creatorEl.textContent = `Created by ${config.creatorName}`;
+    }
 
     refreshHints();
 
@@ -2339,6 +2365,7 @@ def render_arena(
     player_id: str = "p1",
     player_name: str = "Ronin 1",
     reset_nonce: int = 0,
+    creator_name: str = "Thiyagu",
     key: str = "neon_ronin_arena_view",
     on_match_end_change: Any = None,
 ) -> Any:
@@ -2350,6 +2377,7 @@ def render_arena(
         "player_id": player_id,
         "player_name": player_name,
         "reset_nonce": reset_nonce,
+        "creator_name": creator_name,
         **sprites,
     }
     component = _get_arena_component()

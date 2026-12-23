@@ -155,6 +155,7 @@ def test_streamlit_app_ui_modes(monkeypatch: pytest.MonkeyPatch) -> None:
 
     at = AppTest.from_file(str(ROOT_DIR / "streamlit_app.py"), default_timeout=15).run()
     assert not at.exception
+    assert any("Created by **Thiyagu**" in c.value for c in at.caption)
 
     # Switch to 2-Player Local
     at.segmented_control(key="mode_category").set_value("2-Player Local").run()
@@ -335,6 +336,7 @@ def test_streamlit_app_armory_leaderboard_and_matches_tabs(monkeypatch: pytest.M
 
     at = AppTest.from_file(str(ROOT_DIR / "streamlit_app.py"), default_timeout=15).run()
     assert not at.exception
+    assert any("Created by **Thiyagu**" in c.value for c in at.caption)
     assert len(at.tabs) >= 3
     assert len(at.dataframe) >= 2
     all_md = "\n".join(md.value for md in at.markdown)

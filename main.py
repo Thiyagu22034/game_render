@@ -281,8 +281,10 @@ def draw_hud_and_overlays(
         surface.blit(overlay, (0, 0))
         t1 = title_font.render("NEON RONIN", True, config.CYAN)
         t2 = hud_font.render(f"Mode: {engine.mode.upper()} — Press SPACE or ENTER to Start", True, config.WHITE)
+        t3 = small_font.render(f"Created by {config.CREATOR_NAME}", True, config.CYAN)
         surface.blit(t1, t1.get_rect(center=(config.WIDTH // 2, config.HEIGHT // 2 - 28)))
         surface.blit(t2, t2.get_rect(center=(config.WIDTH // 2, config.HEIGHT // 2 + 24)))
+        surface.blit(t3, t3.get_rect(center=(config.WIDTH // 2, config.HEIGHT // 2 + 58)))
     elif engine.state == STATE_PAUSED:
         overlay = pygame.Surface((config.WIDTH, config.HEIGHT), pygame.SRCALPHA)
         overlay.fill((7, 9, 22, 160))
@@ -303,8 +305,10 @@ def draw_hud_and_overlays(
             col = config.SAKURA_PINK
         t1 = title_font.render(msg, True, col)
         t2 = hud_font.render("Press R or SPACE to Play Again", True, config.CYAN)
+        t3 = small_font.render(f"Created by {config.CREATOR_NAME}", True, config.WHITE)
         surface.blit(t1, t1.get_rect(center=(config.WIDTH // 2, config.HEIGHT // 2 - 22)))
         surface.blit(t2, t2.get_rect(center=(config.WIDTH // 2, config.HEIGHT // 2 + 24)))
+        surface.blit(t3, t3.get_rect(center=(config.WIDTH // 2, config.HEIGHT // 2 + 58)))
 
 
 def read_pygame_inputs(
@@ -387,7 +391,7 @@ def run_game(
     pygame.init()
     flags = 0 if headless else pygame.DOUBLEBUF
     screen = pygame.display.set_mode((config.WIDTH, config.HEIGHT), flags)
-    pygame.display.set_caption(f"Neon Ronin ({mode.upper()})")
+    pygame.display.set_caption(f"Neon Ronin ({mode.upper()}) — Created by {config.CREATOR_NAME}")
     world_surface = pygame.Surface((config.WIDTH, config.HEIGHT))
 
     clock = pygame.time.Clock()

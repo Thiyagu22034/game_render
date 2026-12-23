@@ -1,5 +1,7 @@
 """Configuration constants and anime neon palette for Neon Ronin."""
 
+CREATOR_NAME = "Thiyagu"
+
 WIDTH = 960
 HEIGHT = 720
 FPS = 60
